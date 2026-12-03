@@ -1145,31 +1145,54 @@ button.btn-navy:hover{filter:brightness(1.25)}
 .tpanel:has(#mainTable.hidden) #mainBuscador{border-radius:0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) !important}
 #tableWrap{border-radius:0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);overflow:hidden}
 /* ── Separación visual de secciones ── */
-.tpanel, #danosBuscador, #danosSection, .nolayher-section:not(#danosSection), .panel:has(#actaObservaciones){
+.tpanel, #danosBuscador, #danosSection, #limBuscador, #limSection, .nolayher-section:not(#danosSection):not(#limSection), .panel:has(#actaObservaciones){
   border:1.5px solid #B9C9DF !important; border-left-width:6px !important;
   box-shadow:0 3px 12px rgba(0,21,51,.10) !important;
   margin-top:2.25rem !important; margin-bottom:0 !important;
 }
 .tpanel{border-left-color:#0047BB !important}
 #danosBuscador,#danosSection{border-left-color:#C62828 !important}
-.nolayher-section:not(#danosSection){border-left-color:#5B7083 !important}
+.nolayher-section:not(#danosSection):not(#limSection){border-left-color:#5B7083 !important}
+#limBuscador,#limSection{border-left-color:#00897B !important}
 .panel:has(#actaObservaciones){border-left-color:#7E57C2 !important}
-#danosSection{margin-top:.6rem !important}
-#danosBuscador{border-bottom-left-radius:var(--radius);border-bottom-right-radius:var(--radius)}
+#danosSection{margin-top:0 !important;border-top:none !important;border-top-left-radius:0 !important;border-top-right-radius:0 !important;box-shadow:0 6px 12px -4px rgba(0,21,51,.10) !important}
+#limSection{margin-top:0 !important;border-top:none !important;border-top-left-radius:0 !important;border-top-right-radius:0 !important;box-shadow:0 6px 12px -4px rgba(0,21,51,.10) !important}
+#limBuscador{border-bottom:none !important;border-bottom-left-radius:0 !important;border-bottom-right-radius:0 !important}
+#limBuscador:has(+ #limSection[style*="display:none"]), #limBuscador:has(+ #limSection[style*="display: none"]){border-bottom:1.5px solid #B9C9DF !important;border-bottom-left-radius:var(--radius) !important;border-bottom-right-radius:var(--radius) !important}
+#danosBuscador{border-bottom:none !important;border-bottom-left-radius:0 !important;border-bottom-right-radius:0 !important}
+#danosBuscador:has(+ #danosSection[style*="display:none"]), #danosBuscador:has(+ #danosSection[style*="display: none"]){border-bottom:1.5px solid #B9C9DF !important;border-bottom-left-radius:var(--radius) !important;border-bottom-right-radius:var(--radius) !important}
 .tpanel .thead-row h2 svg{color:#6FA3FF}
 #danosBuscador .panel-banner svg{color:#FF8A80}
-.nolayher-section:not(#danosSection) .nolayher-header svg{color:#A9BBCC}
+.nolayher-section:not(#danosSection):not(#limSection) .nolayher-header svg{color:#A9BBCC}
+#limBuscador .panel-banner svg{color:#6FD6C9}
 .panel:has(#actaObservaciones) .panel-banner svg{color:#B79CFF}
 /* ── Títulos de sección: misma altura y tipografía ── */
-.tpanel .thead-row, .nolayher-section .nolayher-header.nl-banner, #danosBuscador .panel-banner, .panel:has(#actaObservaciones) .panel-banner{
+.tpanel .thead-row, .nolayher-section .nolayher-header.nl-banner, #danosBuscador .panel-banner, #limBuscador .panel-banner, .panel:has(#actaObservaciones) .panel-banner{
   box-sizing:border-box !important; height:46px !important; min-height:46px !important; padding:0 1.5rem !important;
   display:flex !important; align-items:center !important; justify-content:center !important; position:relative;
 }
 .tpanel .thead-row::before, .nl-banner::before{display:none !important}
-.tpanel .thead-row h2, .nl-banner .nolayher-title, #danosBuscador .panel-banner, .panel:has(#actaObservaciones) .panel-banner{
+.tpanel .thead-row h2, .nl-banner .nolayher-title, #danosBuscador .panel-banner, #limBuscador .panel-banner, .panel:has(#actaObservaciones) .panel-banner{
   font-size:.9rem !important; letter-spacing:2px !important; font-weight:var(--fw-bold) !important; text-transform:uppercase !important; line-height:1 !important;
 }
 .tpanel .thead-row h2, .nl-banner .nolayher-title{margin-top:0 !important;margin-bottom:0 !important}
+#repSection#repSection#repSection.nolayher-section{border-left-color:#E8590C !important}
+#repSection.nolayher-section{z-index:8 !important}
+#repSection .nolayher-header svg{color:#FFB380 !important}
+#repTable td{padding:.5rem .75rem}
+#mainTable tbody tr,#danosTable tbody tr,#limTable tbody tr,#repTable tbody tr{height:46px}
+#repTable .rep-ref{font-weight:700;color:var(--blue-mid);letter-spacing:1px}
+#repTable input.rep-obs{width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:7px;padding:.25rem .5rem;font-size:.75rem;font-family:inherit;text-transform:uppercase;color:var(--text);background:#fff}
+#repTable input.rep-obs:focus{outline:2px solid var(--blue-mid);border-color:transparent}
+/* ── Orden de apilado: cada sección por encima de las que van debajo (para que las sugerencias no queden tapadas) ── */
+.tpanel{position:relative;z-index:20 !important}
+#danosBuscador{position:relative;z-index:19}
+#danosSection{position:relative;z-index:18 !important}
+#limBuscador{position:relative;z-index:17.5}
+#limSection{position:relative;z-index:17.4 !important}
+#repSection.nolayher-section{z-index:17 !important}
+.nolayher-section:not(#danosSection):not(#repSection):not(#limSection){z-index:16 !important}
+.panel:has(#actaObservaciones){position:relative;z-index:15}
 </style>
 </head>
 <body>
@@ -1375,11 +1398,10 @@ button.btn-navy:hover{filter:brightness(1.25)}
           <tr>
             <th style="width:110px">Referencia</th>
             <th>Descripción</th>
-            <th style="width:105px;text-align:right">Peso/Ud (kg)</th>
-            <th style="width:140px;text-align:right">Cantidad</th>
-            <th style="width:120px;text-align:right">Peso Total (kg)</th>
-            <th style="width:140px">OBSERVACIONES</th>
-            <th style="width:60px;text-align:center">—</th>
+            <th style="width:110px;text-align:center">Cantidad</th>
+            <th style="width:90px;text-align:right">Peso/Ud (kg)</th>
+            <th style="width:100px;text-align:right">Peso Total (kg)</th>
+            <th style="width:50px;text-align:center">—</th>
           </tr>
         </thead>
         <tbody id="tBody"></tbody>
@@ -1395,8 +1417,8 @@ button.btn-navy:hover{filter:brightness(1.25)}
         <tr>
           <th style="width:100px">Referencia</th>
           <th>Descripción</th>
-          <th class="col-pu" style="width:90px;text-align:right">Peso/Ud (kg)</th>
           <th style="width:110px;text-align:center">Cantidad</th>
+          <th class="col-pu" style="width:90px;text-align:right">Peso/Ud (kg)</th>
           <th style="width:100px;text-align:right">Peso total (kg)</th>
           <th style="width:50px;text-align:center">—</th>
         </tr>
@@ -1405,7 +1427,68 @@ button.btn-navy:hover{filter:brightness(1.25)}
     </table>
   </div>
 
-  <!-- PIEZAS NO LAYHER — sección independiente -->
+  <div class="nolayher-section" id="limSection" style="margin-top:1.5rem;display:none;">
+    <div id="limEmpty" class="nolayher-empty">Sin material de limpieza registrado</div>
+    <table id="limTable" class="nolayher-table danos-table hidden">
+      <thead>
+        <tr>
+          <th style="width:100px">Referencia</th>
+          <th>Descripción</th>
+          <th style="width:110px;text-align:center">Cantidad</th>
+          <th class="col-pu" style="width:90px;text-align:right">Peso/Ud (kg)</th>
+          <th style="width:100px;text-align:right">Peso total (kg)</th>
+          <th style="width:50px;text-align:center">—</th>
+        </tr>
+      </thead>
+      <tbody id="limBody"></tbody>
+    </table>
+  </div>
+
+    <!-- REPARACIÓN — sección independiente -->
+  <div class="nolayher-section" id="repSection" style="margin-top:1.5rem;">
+    <div class="nolayher-header nl-banner">
+      <div class="nolayher-header-left">
+        <span class="nolayher-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>REPARACIÓN</span>
+      </div>
+    </div>
+    <div style="padding:1.25rem 1.5rem 1rem;">
+      <div class="search-pane active">
+        <div class="search-row">
+          <div class="inp-wrap" style="flex:1 1 0;min-width:0">
+            <span class="inp-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+            <input type="text" id="repRef" placeholder="Código de referencia (ej: 2601207)" maxlength="60" autocomplete="off" style="text-transform:uppercase" aria-label="Número de referencia de la pieza a reparar" />
+          </div>
+          <div class="inp-wrap" style="flex:1 1 0;min-width:0">
+            <span class="inp-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></svg></span>
+            <input type="text" id="repObs" placeholder="Observación (ej: TRAMPILLA, PERFIL)" maxlength="80" autocomplete="off" style="text-transform:uppercase" aria-label="Observación de la reparación" />
+          </div>
+          <div class="qty-wrap">
+            <label for="repQty">Cantidad</label>
+            <input class="qty-input" type="text" id="repQty" inputmode="numeric" maxlength="5" value="1" onchange="this.value=Math.max(1,parseInt(this.value)||1)" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+          </div>
+          <button class="btn-add" id="btnRepAdd" type="button" disabled>＋ Agregar</button>
+        </div>
+        <div class="preview" id="repPreview"></div>
+      </div>
+    </div>
+    <table id="repTable" class="nolayher-table hidden">
+      <thead>
+        <tr>
+          <th style="width:100px">Referencia</th>
+          <th>Descripción</th>
+          <th style="width:190px">Observación</th>
+          <th style="width:110px;text-align:center">Cantidad</th>
+          <th style="width:90px;text-align:right">Peso/Ud (kg)</th>
+          <th style="width:100px;text-align:right">Peso total (kg)</th>
+          <th style="width:50px;text-align:center">—</th>
+        </tr>
+      </thead>
+      <tbody id="repBody"></tbody>
+    </table>
+  </div>
+
+  <!-- MATERIAL PARA LIMPIEZA -->
+<!-- PIEZAS NO LAYHER — sección independiente -->
   <div class="nolayher-section" style="margin-top:1.5rem;">
     <div class="nolayher-header nl-banner">
       <div class="nolayher-header-left">
@@ -1418,7 +1501,7 @@ button.btn-navy:hover{filter:brightness(1.25)}
         <div class="search-row">
           <div class="inp-wrap">
             <span class="inp-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-            <input type="text" id="nlBuscar" placeholder="Escribe la descripción de la pieza" maxlength="80" autocomplete="off" style="text-transform:uppercase" aria-label="Descripción de la pieza No Layher" />
+            <input type="text" id="nlBuscar" placeholder="Escribe la descripción de la pieza (ej: DIAGONAL 2,07)" maxlength="80" autocomplete="off" style="text-transform:uppercase" aria-label="Descripción de la pieza No Layher" />
           </div>
           <div class="qty-wrap">
             <label for="nlQtyNew">Cantidad</label>
@@ -1637,6 +1720,7 @@ const IC = {
 };
 let listado = [];
 let danados = [];
+let limpieza = [];
 
 function stepQty(inputId, delta) {
   const inp = document.getElementById(inputId);
@@ -2097,13 +2181,15 @@ function confirmarRmItem(){
 }
 
 document.getElementById('btnClear').addEventListener('click', () => {
-  if (!listado.length && !danados.length) return;
+  if (!listado.length && !danados.length && !reparacion.length && !limpieza.length) return;
   openModal('modalClear');
 });
 
 function confirmarLimpiar() {
   listado = [];
   danados = [];
+  reparacion = []; if (typeof repRender === 'function') repRender();
+  limpieza = [];
   document.getElementById('actaObservaciones').value = '';
   render();
   closeModal('modalClear');
@@ -2269,6 +2355,13 @@ document.getElementById('btnCSV').addEventListener('click', () => {
   const dU      = danados.reduce((s,r)=>s+r.qty,0);
   const dP      = danados.reduce((s,r)=>s+(r.peso*r.qty),0);
   const hayDanos = danados.length > 0;
+  const rU = reparacion.reduce((s,r)=>s+(r.qty||0),0);
+  const rP = reparacion.reduce((s,r)=>s+((r.peso||0)*(r.qty||0)),0);
+  const hayRep = reparacion.length > 0;
+  const lU = limpieza.reduce((s,r)=>s+(r.qty||0),0);
+  const lP = limpieza.reduce((s,r)=>s+((r.peso||0)*(r.qty||0)),0);
+  const hayLim = limpieza.length > 0;
+  const gU = totU + dU + rU + lU, gP = totP + dP + rP + lP;
 
   // Style helpers: {v, t, s}
   const H=(v)=>({v,t:'s',s:1});   // header dark navy
@@ -2320,7 +2413,7 @@ document.getElementById('btnCSV').addEventListener('click', () => {
   });
 
   // Total row
-  const tRow=[{v:totU,t:'n',s:12},T(''),T(''),T(hayDanos ? 'SUBTOTAL kg.' : 'TOTAL kg.'),T(parseFloat(totP.toFixed(2)))];
+  const tRow=[{v:totU,t:'n',s:12},T(''),T(''),T((hayDanos||hayRep||hayLim) ? 'SUBTOTAL kg.' : 'TOTAL kg.'),T(parseFloat(totP.toFixed(2)))];
   if (hayObs) tRow.push(T(''));
   rows.push(tRow);
   rows.push([]);
@@ -2338,8 +2431,6 @@ document.getElementById('btnCSV').addEventListener('click', () => {
     });
     rows.push(pad([{v:dU,t:'n',s:12},T(''),T(''),T('SUBTOTAL DAÑADAS kg.'),T(parseFloat(dP.toFixed(2)))], () => T('')));
     rows.push([]);
-    rows.push(pad([{v:totU+dU,t:'n',s:12},T(''),T(''),T('TOTAL kg.'),T(parseFloat((totP+dP).toFixed(2)))], () => T('')));
-    rows.push([]);
   }
 
   // Observaciones del conteo (opcional, entre el listado y las piezas NO Layher)
@@ -2350,6 +2441,43 @@ document.getElementById('btnCSV').addEventListener('click', () => {
     const obsRow = [D('',false), D('',false), O(obsConteo,false), D('',false), D('',false)];
     obsRow._ht = 16 + (obsLineas-1)*14;
     rows.push(obsRow);
+    rows.push([]);
+  }
+
+  // Material para limpieza (suma al total general)
+  if (hayLim) {
+    const padL = (a, f) => { if (hayObs) a.push(f()); return a; };
+    rows.push(padL([H('MATERIAL PARA LIMPIEZA'), H(''), H(''), H(''), H('')], () => H('')));
+    rows.push(padL([H('TOTAL UDS.'), H('REFERENCIA'), H('DESCRIPCIÓN'), H('PESO / UNIDAD (kg/ud)'), H('PESO TOTAL (kg)')], () => H('')));
+    limpieza.forEach((r,i)=>{
+      const alt = i%2===0;
+      rows.push(padL([D(r.qty||1,alt), D(String(r.ref),alt), D(r.desc||'',alt),
+        r.peso>0 ? D(parseFloat(r.peso.toFixed(2)),alt) : D('',alt),
+        r.peso>0 ? D(parseFloat((r.peso*(r.qty||1)).toFixed(2)),alt) : D('',alt)], () => D('',alt)));
+    });
+    rows.push(padL([{v:lU,t:'n',s:12},T(''),T(''),T('SUBTOTAL LIMPIEZA kg.'),T(parseFloat(lP.toFixed(2)))], () => T('')));
+    rows.push([]);
+  }
+
+  // Reparación (suma al total general)
+  if (hayRep) {
+    const padR = (a, f) => { if (hayObs) a.push(f()); return a; };
+    rows.push(padR([H('REPARACION'), H(''), H(''), H(''), H('')], () => H('')));
+    rows.push(padR([H('TOTAL UDS.'), H('REFERENCIA'), H('DESCRIPCIÓN / OBSERVACIÓN'), H('PESO / UNIDAD (kg/ud)'), H('PESO TOTAL (kg)')], () => H('')));
+    reparacion.forEach((r,i)=>{
+      const alt = i%2===0;
+      const txt = ((r.desc||'') + (r.obs ? ((r.desc?' — ':'') + r.obs.toUpperCase()) : '')) || '';
+      rows.push(padR([D(r.qty||1,alt), D(String(r.ref),alt), D(txt,alt),
+        r.peso>0 ? D(parseFloat(r.peso.toFixed(2)),alt) : D('',alt),
+        r.peso>0 ? D(parseFloat((r.peso*(r.qty||1)).toFixed(2)),alt) : D('',alt)], () => D('',alt)));
+    });
+    rows.push(padR([{v:rU,t:'n',s:12},T(''),T(''),T('SUBTOTAL REPARACION kg.'),T(parseFloat(rP.toFixed(2)))], () => T('')));
+    rows.push([]);
+  }
+
+  // Total general (buenas + dañadas + reparación + limpieza)
+  if (hayDanos || hayRep || hayLim) {
+    rows.push((hayObs ? (a=>{a.push(T(''));return a;}) : (a=>a))([{v:gU,t:'n',s:12},T(''),T(''),T('TOTAL kg.'),T(parseFloat(gP.toFixed(2)))]));
     rows.push([]);
   }
 
@@ -2391,10 +2519,10 @@ document.getElementById('btnCSV').addEventListener('click', () => {
   let maxRef  = excelColWidth('REFERENCIA');
   let maxDesc = excelColWidth('DESCRIPCIÓN');
 
-  listado.concat(danados).forEach(r => {
+  listado.concat(danados, reparacion, limpieza).forEach(r => {
     if (r.qty  != null) maxQty  = Math.max(maxQty,  excelColWidth(r.qty));
     if (r.ref)          maxRef  = Math.max(maxRef,  excelColWidth(r.ref));
-    if (r.desc)         maxDesc = Math.max(maxDesc, excelColWidth(r.desc));
+    if (r.desc)         maxDesc = Math.max(maxDesc, excelColWidth(r.desc + (r.obs ? ' — ' + r.obs : '')));
   });
 
   // Límites máximos razonables
@@ -2450,7 +2578,7 @@ function render() {
   const expBtns = expBar.querySelectorAll('button');
   if (!listado.length) {
     empty.style.display='block'; table.classList.add('hidden');
-    expBtns.forEach(b => b.disabled = !danados.length);
+    expBtns.forEach(b => b.disabled = !(danados.length || reparacion.length || limpieza.length));
   } else {
     empty.style.display='none'; table.classList.remove('hidden');
     expBtns.forEach(b => b.disabled = false);
@@ -2476,21 +2604,23 @@ function render() {
       : '<button class="nota-btn' + (hasNota?' has-nota':'') + '" title="' + notaVal.replace(/"/g,'&quot;') + '" onclick="toggleNota(' + i + ')">' +
           (hasNota ? IC.note + notaVal.substring(0,18) + (notaVal.length>18?'…':'') : '+ Observación') + '</button>';
     tr.innerHTML = '<td class="ref">' + item.ref + '</td>' +
-      '<td>' + item.desc + '</td>' + pwCell +
-      '<td class="num"><input class="qty-input" type="text" inputmode="numeric" maxlength="5" value="' + item.qty + '" onchange="setQty(' + i + ',this.value)" oninput="this.value=this.value.replace(/[^0-9]/,\'\')" /></td>' +
+      '<td>' + item.desc + '</td>' +
+      '<td class="num" style="text-align:center"><input class="qty-input" type="text" inputmode="numeric" maxlength="5" value="' + item.qty + '" onchange="setQty(' + i + ',this.value)" oninput="this.value=this.value.replace(/[^0-9]/,\'\')" /></td>' + pwCell +
       ptCell +
-      '<td>' + notaCell + '</td>' +
       '<td class="ctr"><button class="btnx" aria-label="Quitar referencia" onclick="rmItem(' + i + ')">' + IC.x + '</button></td>';
     tbody.appendChild(tr);
   }
   document.getElementById('sRefs').textContent = listado.length;
   const dU = danados.reduce((a,r)=>a+r.qty,0), dP = danados.reduce((a,r)=>a+r.peso*r.qty,0);
+  const rU = reparacion.reduce((a,r)=>a+(r.qty||0),0), rP = reparacion.reduce((a,r)=>a+(r.peso||0)*(r.qty||0),0);
+  const lU = limpieza.reduce((a,r)=>a+(r.qty||0),0), lP = limpieza.reduce((a,r)=>a+(r.peso||0)*(r.qty||0),0);
   const f2 = n => n.toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2});
-  document.getElementById('sUnits').textContent = (totU + dU).toLocaleString('es-CO');
-  document.getElementById('sPeso').textContent = f2(totP + dP);
-  document.getElementById('sUnitsDet').textContent = danados.length ? 'Buenas ' + totU.toLocaleString('es-CO') + ' · Dañadas ' + dU.toLocaleString('es-CO') : '';
-  document.getElementById('sPesoDet').textContent = danados.length ? 'Buenas ' + f2(totP) + ' · Dañadas ' + f2(dP) : '';
+  document.getElementById('sUnits').textContent = (totU + dU + rU + lU).toLocaleString('es-CO');
+  document.getElementById('sPeso').textContent = f2(totP + dP + rP + lP);
+  document.getElementById('sUnitsDet').textContent = (danados.length || reparacion.length || limpieza.length) ? 'Buenas ' + totU.toLocaleString('es-CO') + (danados.length ? ' · Dañadas ' + dU.toLocaleString('es-CO') : '') + (reparacion.length ? ' · Reparación ' + rU.toLocaleString('es-CO') : '') + (limpieza.length ? ' · Limpieza ' + lU.toLocaleString('es-CO') : '') : '';
+  document.getElementById('sPesoDet').textContent = (danados.length || reparacion.length || limpieza.length) ? 'Buenas ' + f2(totP) + (danados.length ? ' · Dañadas ' + f2(dP) : '') + (reparacion.length ? ' · Reparación ' + f2(rP) : '') + (limpieza.length ? ' · Limpieza ' + f2(lP) : '') : '';
   danosRender();
+  limRender();
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -2554,7 +2684,7 @@ document.addEventListener('keydown', e => {
 
 document.getElementById('btnSave').addEventListener('click', () => {
   if (!validarCamposObligatorios()) return;
-  if (!listado.length && !danados.length) return alert('El listado está vacío.');
+  if (!listado.length && !danados.length && !reparacion.length && !limpieza.length) return alert('El listado está vacío.');
   document.getElementById('saveNombre').value = '';
   openModal('modalSave');
   setTimeout(() => document.getElementById('saveNombre').focus(), 100);
@@ -2565,7 +2695,7 @@ function confirmarGuardar() {
   if (!nombre) { document.getElementById('saveNombre').focus(); return; }
   const obs = document.getElementById('actaObservaciones').value.trim();
   registrarSugerenciasActa();
-  const totP = listado.reduce((s,r) => s + r.peso*r.qty, 0) + danados.reduce((s,r) => s + r.peso*r.qty, 0);
+  const totP = listado.reduce((s,r) => s + r.peso*r.qty, 0) + danados.reduce((s,r) => s + r.peso*r.qty, 0) + reparacion.reduce((s,r) => s + (r.peso||0)*(r.qty||0), 0) + limpieza.reduce((s,r) => s + (r.peso||0)*(r.qty||0), 0);
   const now = new Date();
   const fecha = now.toLocaleDateString('es-CO', {timeZone:'America/Bogota',day:'2-digit',month:'2-digit',year:'numeric'}) +
     ' ' + now.toLocaleTimeString('es-CO', {timeZone:'America/Bogota',hour:'2-digit',minute:'2-digit'});
@@ -2575,6 +2705,8 @@ function confirmarGuardar() {
     pesoTotal: totP.toFixed(2),
     listado: JSON.parse(JSON.stringify(listado)),
     noLayher: JSON.parse(JSON.stringify(noLayher)),
+    reparacion: JSON.parse(JSON.stringify(reparacion)),
+    limpieza: JSON.parse(JSON.stringify(limpieza)),
     danados: JSON.parse(JSON.stringify(danados)),
     fotoSesion: fotoSesionActual,
     acta: {
@@ -2633,7 +2765,7 @@ function verListado(i) {
 
 document.getElementById('btnCargarHist').addEventListener('click', () => {
   if (viewingIdx < 0) return;
-  if ((listado.length || danados.length) && !confirm('¿Reemplazar el listado actual?')) return;
+  if ((listado.length || danados.length || reparacion.length || limpieza.length) && !confirm('¿Reemplazar el listado actual?')) return;
   const h = historial[viewingIdx];
   listado = JSON.parse(JSON.stringify(h.listado));
   danados = h.danados ? JSON.parse(JSON.stringify(h.danados)) : [];
@@ -2641,6 +2773,9 @@ document.getElementById('btnCargarHist').addEventListener('click', () => {
   // Restaurar piezas No Layher si existen
   noLayher = h.noLayher ? JSON.parse(JSON.stringify(h.noLayher)) : [];
   nlRender();
+  reparacion = h.reparacion ? JSON.parse(JSON.stringify(h.reparacion)) : [];
+  repRender();
+  limpieza = h.limpieza ? JSON.parse(JSON.stringify(h.limpieza)) : [];
 
   // Restaurar datos del acta si existen
   if (h.acta) {
@@ -2714,7 +2849,7 @@ const WATERMARK_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABLQAAAGQCAY
 
 document.getElementById('btnPDF').addEventListener('click', () => {
   if (!validarCamposObligatorios()) return;
-  if (!listado.length && !danados.length) return;
+  if (!listado.length && !danados.length && !reparacion.length && !limpieza.length) return;
   registrarSugerenciasActa();
   const cliente = document.getElementById('actaCliente').value.trim() || '—';
   const obra    = document.getElementById('actaObra').value.trim()    || '—';
@@ -2731,6 +2866,10 @@ document.getElementById('btnPDF').addEventListener('click', () => {
   const totP = listado.reduce((s,r)=>s+(r.peso*r.qty),0);
   const dU = danados.reduce((s,r)=>s+r.qty,0);
   const dP = danados.reduce((s,r)=>s+(r.peso*r.qty),0);
+  const rU = reparacion.reduce((s,r)=>s+(r.qty||0),0);
+  const rP = reparacion.reduce((s,r)=>s+((r.peso||0)*(r.qty||0)),0);
+  const lU = limpieza.reduce((s,r)=>s+(r.qty||0),0);
+  const lP = limpieza.reduce((s,r)=>s+((r.peso||0)*(r.qty||0)),0);
   const fmtKg = n => n.toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2});
   const now = new Date();
   const hora  = now.toLocaleTimeString('es-CO',{timeZone:'America/Bogota',hour:'2-digit',minute:'2-digit'});
@@ -2743,6 +2882,11 @@ document.getElementById('btnPDF').addEventListener('click', () => {
         '</tr>'
       ).join('')
     : '';
+
+  const escH = t => String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const repHtml = (reparacion && reparacion.length) ? `<div class="nl-section sec-rep"><h3>Reparaci&oacute;n</h3><table><thead><tr><th style="width:90px">Referencia</th><th>Descripci&oacute;n</th><th style="width:130px">Observaci&oacute;n</th><th style="width:50px;text-align:right">Cant.</th><th style="width:60px;text-align:right">Kg/Ud</th><th style="width:75px;text-align:right">Total Kg</th></tr></thead><tbody>${reparacion.map((rp,i)=>'<tr style="border-bottom:1px solid #E5EAF0;'+(i%2===0?'background:#FFF6F0':'')+'"><td style="padding:7px 10px;font-weight:700;color:#003087">'+escH(rp.ref)+'</td><td style="padding:7px 10px">'+escH(rp.desc||'')+'</td><td style="padding:7px 10px;font-weight:600">'+escH((rp.obs||'').toUpperCase())+'</td><td style="padding:7px 10px;text-align:right">'+(rp.qty||1)+'</td><td style="padding:7px 10px;text-align:right">'+(rp.peso>0?rp.peso.toFixed(2):'—')+'</td><td style="padding:7px 10px;text-align:right;font-weight:600">'+(rp.peso>0?(rp.peso*(rp.qty||1)).toFixed(2):'—')+'</td></tr>').join('')}</tbody><tfoot><tr><td colspan="3">SUBTOTAL REPARACI&Oacute;N</td><td style="text-align:right">${rU}</td><td></td><td style="text-align:right">${fmtKg(rP)} kg</td></tr></tfoot></table></div>` : '';
+  const limHtml = limpieza.length ? `<div class="nl-section sec-lim"><h3>Material para limpieza</h3><table><thead><tr><th style="width:100px">Referencia</th><th>Descripci&oacute;n</th><th style="width:60px;text-align:right">Cant.</th><th style="width:80px;text-align:right">Kg/Ud</th><th style="width:90px;text-align:right">Total Kg</th></tr></thead><tbody>${limpieza.map((r,i)=>'<tr style="border-bottom:1px solid #E5EAF0;'+(i%2===0?'background:#F0FAF8':'')+'"><td style="padding:7px 10px;font-weight:700;color:#003087">'+escH(r.ref)+'</td><td style="padding:7px 10px">'+escH(r.desc||'')+'</td><td style="padding:7px 10px;text-align:right">'+(r.qty||1)+'</td><td style="padding:7px 10px;text-align:right">'+(r.peso>0?r.peso.toFixed(2):'—')+'</td><td style="padding:7px 10px;text-align:right;font-weight:600">'+(r.peso>0?(r.peso*(r.qty||1)).toFixed(2):'—')+'</td></tr>').join('')}</tbody><tfoot><tr><td colspan="2">SUBTOTAL LIMPIEZA</td><td style="text-align:right">${lU}</td><td></td><td style="text-align:right">${fmtKg(lP)} kg</td></tr></tfoot></table></div>` : '';
+  const totalHtml = (danados.length || (reparacion && reparacion.length) || limpieza.length) ? `<table style="margin:18px 0 0;width:100%;border-collapse:collapse"><tr><td style="padding:10px 14px;background:#F0F5FF;border-left:4px solid #003087;font-weight:700;color:#003087;font-size:12px">TOTAL</td><td style="padding:10px 14px;background:#F0F5FF;text-align:right;font-weight:700;color:#003087;font-size:12px">${totU+dU+rU+lU} uds &middot; ${fmtKg(totP+dP+rP+lP)} kg</td></tr></table>` : '';
 
   const hayNotas = listado.some(r => r.nota && r.nota.trim());
   const rows = listado.map((r,i) =>
@@ -2769,7 +2913,8 @@ document.getElementById('btnPDF').addEventListener('click', () => {
     <table><thead><tr><th style="width:100px">Referencia</th><th>Descripción</th><th style="width:60px;text-align:right">Cant.</th><th style="width:80px;text-align:right">Kg/Ud</th><th style="width:90px;text-align:right">Total Kg</th></tr></thead>
     <tbody>${dRows}</tbody>
     <tfoot><tr><td colspan="2">SUBTOTAL DAÑADAS</td><td style="text-align:right">${dU}</td><td></td><td style="text-align:right">${fmtKg(dP)} kg</td></tr></tfoot></table>
-    <table style="margin-top:10px;width:100%;border-collapse:collapse"><tr><td style="padding:10px 14px;background:#FDECEA;border-left:4px solid #C62828;font-weight:700;color:#C62828;font-size:12px">TOTAL</td><td style="padding:10px 14px;background:#FDECEA;text-align:right;font-weight:700;color:#C62828;font-size:12px">${totU+dU} uds &middot; ${fmtKg(totP+dP)} kg</td></tr></table></div>` : '';
+  </div>` : '';
+
 
   const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAAAlklEQVR4nO3QQRHAMADDsKz8OXcw9KiFwOdv293Djg7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkBrgA7QGqADtAboAK0BOkD7AVC0AX8AKmT5AAAAAElFTkSuQmCC">
@@ -2797,6 +2942,12 @@ document.getElementById('btnPDF').addEventListener('click', () => {
     .sec-danos h3{color:#C62828;border-bottom-color:#C62828}
     .sec-danos thead tr,.sec-danos thead th{background:#C62828 !important;color:#fff !important}
     .sec-danos tfoot tr{background:#C62828 !important}
+    .sec-rep h3{color:#E8590C;border-bottom-color:#E8590C}
+    .sec-lim h3{color:#00897B;border-bottom-color:#00897B}
+    .sec-lim thead tr,.sec-lim thead th{background:#00897B !important;color:#fff !important}
+    .sec-lim tfoot tr{background:#00897B !important}
+    .sec-rep thead tr,.sec-rep thead th{background:#E8590C !important;color:#fff !important}
+    .sec-rep tfoot tr{background:#E8590C !important}
     .sec-obs h3{color:#7E57C2;border-bottom-color:#7E57C2}
     .sec-nl h3{color:#5B7083;border-bottom-color:#5B7083}
     .sec-nl thead tr,.sec-nl thead th{background:#5B7083 !important;color:#fff !important}
@@ -2900,7 +3051,7 @@ document.getElementById('btnPDF').addEventListener('click', () => {
       </tr></thead>
       <tbody>${rows}</tbody>
       <tfoot><tr>
-        <td colspan="2">${danados.length ? 'SUBTOTAL' : 'TOTAL'}</td>
+        <td colspan="2">${(danados.length || reparacion.length || limpieza.length) ? 'SUBTOTAL' : 'TOTAL'}</td>
         <td style="text-align:right">${totU}</td>
         <td></td>
         <td style="text-align:right">${totP.toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2})} kg</td>
@@ -2908,6 +3059,9 @@ document.getElementById('btnPDF').addEventListener('click', () => {
       </tr></tfoot>
     </table>
     ${danosHtml}
+    ${limHtml}
+    ${repHtml}
+    ${totalHtml}
     ${obsHtml}
     ${nlRows ? `<div class="nl-section sec-nl"><h3>&#9888; Piezas NO Layher</h3><table class="nl-table"><thead><tr><th>Nombre / Descripci&oacute;n</th><th style="width:100px;text-align:right">Cantidad</th></tr></thead><tbody>${nlRows}</tbody></table></div>` : ""}
     <!-- FIRMA -->
@@ -3250,8 +3404,8 @@ function danosRender() {
     const tr = document.createElement('tr');
     const pt = it.peso * it.qty;
     tr.innerHTML = '<td class="ref">' + it.ref + '</td><td>' + it.desc + '</td>' +
-      '<td class="num col-pu">' + (it.peso > 0 ? it.peso.toFixed(2) : 'N/D') + '</td>' +
       '<td style="text-align:center"><input class="qty-input" type="text" inputmode="numeric" maxlength="5" aria-label="Cantidad dañada" value="' + it.qty + '" onchange="danosQty(' + i + ',this.value)" oninput="this.value=this.value.replace(/[^0-9]/g,\'\')" /></td>' +
+      '<td class="num col-pu">' + (it.peso > 0 ? it.peso.toFixed(2) : 'N/D') + '</td>' +
       '<td class="num">' + (it.peso > 0 ? pt.toFixed(2) : 'N/D') + '</td>' +
       '<td class="ctr" style="text-align:center"><button class="btnx" aria-label="Quitar pieza dañada" onclick="danosQuitar(' + i + ')">' + IC.x + '</button></td>';
     body.appendChild(tr);
@@ -3434,6 +3588,205 @@ function danosRender() {
   $('tabImageD').addEventListener('click', () => tabD('image'));
 })();
 
+
+// ── MATERIAL PARA LIMPIEZA ───────────────────────────────────────
+function limQty(i, v) { const n = parseInt(v); limpieza[i].qty = (isNaN(n) || n < 1) ? 1 : n; render(); }
+function limQuitar(i) { limpieza.splice(i, 1); render(); }
+function limRender() {
+  const body = document.getElementById('limBody'), table = document.getElementById('limTable'), empty = document.getElementById('limEmpty');
+  if (!body) return;
+  const sec = document.getElementById('limSection');
+  if (!limpieza.length) { sec.style.display = 'none'; empty.style.display = 'none'; table.classList.add('hidden'); body.innerHTML = ''; return; }
+  sec.style.display = ''; empty.style.display = 'none'; table.classList.remove('hidden');
+  body.innerHTML = '';
+  limpieza.forEach((it, i) => {
+    const tr = document.createElement('tr');
+    const pt = it.peso * it.qty;
+    tr.innerHTML = '<td class="ref">' + it.ref + '</td><td>' + it.desc + '</td>' +
+      '<td style="text-align:center"><input class="qty-input" type="text" inputmode="numeric" maxlength="5" aria-label="Cantidad de limpieza" value="' + it.qty + '" onchange="limQty(' + i + ',this.value)" oninput="this.value=this.value.replace(/[^0-9]/g,\'\')" /></td>' +
+      '<td class="num col-pu">' + (it.peso > 0 ? it.peso.toFixed(2) : 'N/D') + '</td>' +
+      '<td class="num">' + (it.peso > 0 ? pt.toFixed(2) : 'N/D') + '</td>' +
+      '<td class="ctr" style="text-align:center"><button class="btnx" aria-label="Quitar pieza de limpieza" onclick="limQuitar(' + i + ')">' + IC.x + '</button></td>';
+    body.appendChild(tr);
+  });
+}
+
+// ── Buscador de limpieza: copia exacta del panel «Buscar y agregar piezas al conteo» ──
+(function () {
+  const src = document.getElementById('tabCode').closest('.panel');
+  const sec = document.getElementById('limSection');
+  const panel = src.cloneNode(true);
+  panel.id = 'limBuscador';
+  panel.querySelectorAll('[id]').forEach(el => { el.id = el.id + 'L'; });
+  panel.querySelectorAll('.stab').forEach(b => b.removeAttribute('onclick'));
+  panel.querySelectorAll('input').forEach(i => { i.disabled = false; });
+  const lbl = panel.querySelector('.panel-label');
+  lbl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 14l.8 2.2 2.2.8-2.2.8L19 20l-.8-2.2-2.2-.8 2.2-.8z"/></svg>MATERIAL PARA LIMPIEZA';
+  lbl.classList.add('panel-banner'); lbl.style.display = '';
+  panel.style.cssText = 'margin-top:1.5rem;border-top:none;';
+  panel.querySelectorAll('.search-pane').forEach(p => p.classList.remove('active'));
+  panel.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+  panel.querySelector('#paneCodeL').classList.add('active');
+  panel.querySelector('#tabCodeL').classList.add('active');
+  panel.querySelectorAll('.preview, #imgPreviewL').forEach(p => { p.style.display = 'none'; p.innerHTML = ''; });
+  sec.parentNode.insertBefore(panel, sec);
+  const $ = id => document.getElementById(id);
+
+  function addLim(m, qty) {
+    qty = Math.max(1, parseInt(qty) || 1);
+    const ex = limpieza.find(r => r.ref === m.ref);
+    if (ex) ex.qty += qty; else limpieza.push({ ref: m.ref, desc: m.desc, peso: m.peso, qty });
+    render();
+  }
+  function infoPreview(el, m) {
+    const ex = limpieza.find(r => r.ref === m.ref);
+    el.className = ex ? 'preview no' : 'preview ok';
+    el.innerHTML = '<div class="pname">' + m.desc + '</div><div class="pdet">' + (ex
+      ? 'Ya en limpieza — cantidad actual: <strong>' + ex.qty + ' ud</strong>. Al agregar se sumará a la cantidad existente.'
+      : 'Peso unitario: ' + (m.peso > 0 ? m.peso.toFixed(2) + ' kg/ud' : 'No disponible en tarifa')) + '</div>';
+    el.style.display = 'block';
+  }
+  function navKeys(e, box, itemSel, st, onEnterNone) {
+    const items = box ? box.querySelectorAll(itemSel) : [];
+    if (box && e.key === 'ArrowDown') { e.preventDefault(); st.i = Math.min(st.i + 1, items.length - 1); items.forEach((el, k) => el.classList.toggle('active', k === st.i)); return true; }
+    if (box && e.key === 'ArrowUp') { e.preventDefault(); st.i = Math.max(st.i - 1, -1); items.forEach((el, k) => el.classList.toggle('active', k === st.i)); return true; }
+    if (e.key === 'Enter') { e.preventDefault(); if (box && st.i >= 0 && items[st.i]) items[st.i].dispatchEvent(new MouseEvent('mousedown')); else onEnterNone(); return true; }
+    return false;
+  }
+  function sugBox(input, matches, onPick, total) {
+    const b = document.createElement('div'); b.className = 'suggest-box';
+    matches.forEach(m => {
+      const it = document.createElement('div'); it.className = 'suggest-item';
+      it.innerHTML = '<span class="suggest-ref">' + m.ref + '</span><span class="suggest-desc">' + m.desc + '</span>' + (m.peso > 0 ? '<span class="suggest-peso">' + m.peso.toFixed(2) + ' kg</span>' : '');
+      it.addEventListener('mousedown', e => { e.preventDefault(); onPick(m); });
+      b.appendChild(it);
+    });
+    if (total > 1) { const c = document.createElement('div'); c.className = 'suggest-count'; c.textContent = total + ' coincidencia' + (total !== 1 ? 's' : ''); b.appendChild(c); }
+    input.parentNode.appendChild(b);
+    return b;
+  }
+  const byCode = val => Object.keys(DB).filter(k => k.startsWith(val)).map(k => ({ ref: k, ...DB[k] }))
+    .sort((a, b) => a.ref.length - b.ref.length || a.ref.localeCompare(b.ref));
+
+  // ── Por código ──
+  const ref = $('refInputL'), qty = $('qtyInputL'), btn = $('btnAddL'), prev = $('previewL');
+  let box = null, st = { i: -1 }, cur = null;
+  const closeBox = () => { if (box) { box.remove(); box = null; } st.i = -1; };
+  qty.setAttribute('oninput', "this.value=this.value.replace(/[^0-9]/g,'')");
+  function pickCode(m) { ref.value = m.ref; cur = m; closeBox(); infoPreview(prev, m); btn.disabled = false; setTimeout(() => ref.focus(), 10); }
+  ref.addEventListener('input', () => {
+    const val = ref.value.replace(/\D/g, ''); ref.value = val; st.i = -1;
+    if (!val) { closeBox(); prev.style.display = 'none'; cur = null; btn.disabled = true; return; }
+    const exact = DB[val], sugs = byCode(val);
+    if (exact) { cur = { ref: val, ...exact }; infoPreview(prev, cur); btn.disabled = false; }
+    else { cur = null; btn.disabled = true; prev.style.display = 'none'; }
+    closeBox();
+    if (sugs.length && val.length >= 2 && !(exact && sugs.length === 1)) box = sugBox(ref, sugs.slice(0, 8), pickCode, sugs.length);
+  });
+  function doAddCode() {
+    if (!cur) return;
+    addLim(cur, qty.value);
+    ref.value = ''; qty.value = 1; prev.style.display = 'none'; cur = null; btn.disabled = true; closeBox(); ref.focus();
+  }
+  ref.addEventListener('keydown', e => { if (e.key === 'Escape') closeBox(); else navKeys(e, box, '.suggest-item', st, () => { if (!btn.disabled) { closeBox(); doAddCode(); } }); });
+  ref.addEventListener('blur', () => setTimeout(closeBox, 150));
+  btn.addEventListener('click', doAddCode);
+
+  // ── Por nombre ──
+  const nin = $('nameInputL'), nres = $('nameResultsL'), nq = $('nameQtyInputL'), nbtn = $('btnAddNameL'), nprev = $('previewNameL');
+  let nCur = null, nMatches = [], nst = { i: -1 };
+  nq.setAttribute('oninput', "this.value=this.value.replace(/[^0-9]/g,'')");
+  function pickName(m, div) {
+    nres.querySelectorAll('.nr-item').forEach(el => el.classList.remove('sel'));
+    if (div) div.classList.add('sel');
+    nCur = m; nbtn.disabled = false; infoPreview(nprev, m); nres.style.display = 'none';
+  }
+  function renderNameL(matches, query) {
+    nres.innerHTML = '';
+    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!matches.length) { nres.innerHTML = '<div class="nr-count">Sin resultados para <strong>' + query + '</strong></div>'; nres.style.display = 'block'; return; }
+    matches.forEach(m => {
+      const div = document.createElement('div'); div.className = 'nr-item';
+      div.innerHTML = '<span class="nr-ref">' + m.ref + '</span><span class="nr-desc">' + hilite(m.desc, terms) + '</span>' + (m.peso > 0 ? '<span class="nr-peso">' + m.peso.toFixed(2) + ' kg</span>' : '');
+      div.addEventListener('mousedown', e => { e.preventDefault(); pickName(m, div); });
+      div.addEventListener('dblclick', () => addName(m));
+      nres.appendChild(div);
+    });
+    const f = document.createElement('div'); f.className = 'nr-count';
+    f.textContent = matches.length + ' coincidencia' + (matches.length !== 1 ? 's' : ''); nres.appendChild(f);
+    nres.style.display = 'block';
+  }
+  function addName(m) {
+    addLim(m, nq.value);
+    nin.value = ''; nres.style.display = 'none'; nMatches = []; nCur = null; nbtn.disabled = true; nprev.style.display = 'none';
+    nin.placeholder = m.ref + ' agregado — seguí buscando...';
+    setTimeout(() => { nin.placeholder = 'Ej: horizontal, diagonal, plataforma...'; }, 2000);
+    nin.focus();
+  }
+  nin.addEventListener('input', () => {
+    nCur = null; nbtn.disabled = true; nprev.style.display = 'none';
+    const raw = nin.value.trim(); nst.i = -1;
+    if (raw.length < 2) { nres.style.display = 'none'; nMatches = []; return; }
+    const norm = t => t.toLowerCase().replace(/,/g, '.');
+    const terms = norm(raw).split(/\s+/).filter(Boolean);
+    nMatches = Object.keys(DB).filter(k => { const d = norm(DB[k].desc); return terms.every(t => d.includes(t)); }).map(k => ({ ref: k, desc: DB[k].desc, peso: DB[k].peso }));
+    renderNameL(nMatches, raw);
+  });
+  nin.addEventListener('keydown', e => {
+    const items = nres.querySelectorAll('.nr-item');
+    if (e.key === 'ArrowDown') { e.preventDefault(); nst.i = Math.min(nst.i + 1, items.length - 1); items.forEach((el, k) => el.classList.toggle('sel', k === nst.i)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); nst.i = Math.max(nst.i - 1, -1); items.forEach((el, k) => el.classList.toggle('sel', k === nst.i)); }
+    else if (e.key === 'Enter') { if (nst.i >= 0 && items[nst.i]) items[nst.i].dispatchEvent(new MouseEvent('mousedown')); else if (nCur) addName(nCur); }
+    else if (e.key === 'Escape') nres.style.display = 'none';
+  });
+  nin.addEventListener('blur', () => setTimeout(() => { nres.style.display = 'none'; }, 200));
+  nin.addEventListener('focus', () => { if (nMatches.length) nres.style.display = 'block'; });
+  nbtn.addEventListener('click', () => { if (nCur) addName(nCur); });
+
+  // ── Ver imagen de pieza ──
+  const iin = $('imgRefInputL'), iprev = $('imgPreviewL');
+  let ibox = null, ist = { i: -1 };
+  const closeI = () => { if (ibox) { ibox.remove(); ibox = null; } ist.i = -1; };
+  function showImg(val) {
+    const m = DB[val]; iprev.style.display = 'flex';
+    if (!m) { iprev.innerHTML = '<div style="color:var(--muted)">No se encontró ninguna referencia con el código <strong>' + val + '</strong>.</div>'; return; }
+    iprev.innerHTML = '<div style="text-align:center;width:100%">' +
+      '<div style="font-size:.7rem;font-weight:var(--fw-bold);-webkit-text-stroke:var(--ref-stroke);color:var(--blue-mid);letter-spacing:.5px">' + val + '</div>' +
+      '<div style="font-weight:var(--fw-bold);margin:.25rem 0 .3rem;font-size:.938rem">' + m.desc + '</div>' +
+      '<div style="font-size:.81rem;color:var(--muted);margin-bottom:1rem">Peso unitario: ' + (m.peso > 0 ? m.peso.toFixed(2) + ' kg/ud' : 'No disponible en tarifa') + '</div>' +
+      '<img src="' + urlFotoReferencia(val) + '" alt="' + m.desc + '" data-ref="' + val + '" data-try="0" class="img-pieza-grande" title="Clic para ampliar" onclick="verFotoGrande(this.src)" onerror="fotoRefError(this)" /></div>';
+  }
+  iin.addEventListener('input', () => {
+    const val = iin.value.replace(/\D/g, ''); iin.value = val; ist.i = -1;
+    if (!val) { closeI(); iprev.style.display = 'none'; return; }
+    const exact = DB[val], sugs = byCode(val);
+    if (exact) showImg(val); else iprev.style.display = 'none';
+    closeI();
+    if (sugs.length && val.length >= 2 && !(exact && sugs.length === 1)) ibox = sugBox(iin, sugs.slice(0, 8), m => { iin.value = m.ref; closeI(); showImg(m.ref); setTimeout(() => iin.focus(), 10); }, sugs.length >= 8 ? sugs.length : 0);
+  });
+  iin.addEventListener('keydown', e => { if (e.key === 'Escape') { if (ibox) closeI(); else { iin.value = ''; iprev.style.display = 'none'; } } else navKeys(e, ibox, '.suggest-item', ist, () => {}); });
+  iin.addEventListener('blur', () => setTimeout(closeI, 150));
+
+  // ── Pestañas (conservan el código escrito entre «Por código» e «Imagen») ──
+  function tabL(tab) {
+    const prevTab = $('paneImageL').classList.contains('active') ? 'image' : $('paneNameL').classList.contains('active') ? 'name' : 'code';
+    let sync = null;
+    if (prevTab === 'code' && tab === 'image' && ref.value) { iin.value = ref.value; sync = iin; }
+    else if (prevTab === 'image' && tab === 'code' && iin.value) { ref.value = iin.value; sync = ref; }
+    ['Code', 'Name', 'Image'].forEach(n => {
+      const on = n.toLowerCase() === tab;
+      $('tab' + n + 'L').classList.toggle('active', on);
+      $('pane' + n + 'L').classList.toggle('active', on);
+    });
+    closeBox(); closeI();
+    if (sync) sync.dispatchEvent(new Event('input'));
+    setTimeout(() => { (tab === 'name' ? nin : tab === 'image' ? iin : ref).focus(); }, 50);
+  }
+  $('tabCodeL').addEventListener('click', () => tabL('code'));
+  $('tabNameL').addEventListener('click', () => tabL('name'));
+  $('tabImageL').addEventListener('click', () => tabL('image'));
+})();
+
 let noLayher = [];
 
 function nlRender() {
@@ -3470,7 +3823,7 @@ function nlRender() {
     nameInput.style.textTransform = 'uppercase';
     nameInput.placeholder = '';
     nameInput.value = item.nombre || '';
-    nameInput.addEventListener('input', (function(idx){ return function(){ this.value = this.value.toUpperCase(); noLayher[idx].nombre = this.value; }; })(i));
+    nameInput.addEventListener('input', (function(idx){ return function(){ var f = nlFmt(this.value); if (f !== this.value) this.value = f; noLayher[idx].nombre = this.value; }; })(i));
     nameCell.appendChild(nameInput);
     tr.appendChild(nameCell);
     tr.appendChild(qtyCell);
@@ -3497,9 +3850,11 @@ function nlAgregar() {
   }, 50);
 }
 
+// Mayúsculas y coma decimal (punto después de un dígito → coma)
+function nlFmt(v) { return String(v || '').toUpperCase().replace(/(\d)\./g, '$1,'); }
 function nlAgregarDesc() {
   var inp = document.getElementById('nlBuscar');
-  var nombre = inp.value.trim().toUpperCase();
+  var nombre = nlFmt(inp.value).trim();
   if (!nombre) { inp.focus(); return; }
   var qty = Math.max(1, parseInt(document.getElementById('nlQtyNew').value) || 1);
   var ex = noLayher.find(function(r) { return (r.nombre || '').trim().toUpperCase() === nombre; });
@@ -3556,7 +3911,7 @@ function nlSugFuentes() {
     });
     inp.parentNode.appendChild(box);
   }
-  inp.addEventListener('input', function () { this.value = this.value.toUpperCase(); btn.disabled = !this.value.trim(); show(); });
+  inp.addEventListener('input', function () { var f = nlFmt(this.value); if (f !== this.value) this.value = f; btn.disabled = !this.value.trim(); show(); });
   inp.addEventListener('keydown', function (e) {
     var items = box ? box.querySelectorAll('.suggest-item') : [];
     if (box && e.key === 'ArrowDown') { e.preventDefault(); idx = Math.min(idx + 1, items.length - 1); items.forEach(function (el, k) { el.classList.toggle('active', k === idx); }); }
@@ -3566,6 +3921,114 @@ function nlSugFuentes() {
   });
   inp.addEventListener('blur', function () { setTimeout(close, 150); });
   btn.addEventListener('click', function () { close(); nlAgregarDesc(); });
+})();
+
+let reparacion = [];
+function repRender() {
+  var tbody = document.getElementById('repBody'), table = document.getElementById('repTable');
+  if (!tbody) return;
+  if (!reparacion.length) { table.classList.add('hidden'); tbody.innerHTML = ''; return; }
+  table.classList.remove('hidden'); tbody.innerHTML = '';
+  reparacion.forEach(function (it, i) {
+    var tr = document.createElement('tr');
+    var td1 = document.createElement('td'); td1.className = 'ref'; td1.textContent = it.ref;
+    var tdD = document.createElement('td'); tdD.textContent = it.desc || '';
+    var td2 = document.createElement('td');
+    var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'rep-obs'; inp.maxLength = 80; inp.value = it.obs || '';
+    inp.addEventListener('input', function () { var f = nlFmt(this.value); if (f !== this.value) this.value = f; reparacion[i].obs = this.value; });
+    td2.appendChild(inp);
+    var td3 = document.createElement('td'); td3.style.textAlign = 'center';
+    var q = document.createElement('input'); q.className = 'qty-input'; q.type = 'text'; q.setAttribute('inputmode', 'numeric'); q.maxLength = 5; q.value = it.qty || 1;
+    q.addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, ''); });
+    q.addEventListener('change', function () { var n = parseInt(this.value); reparacion[i].qty = (isNaN(n) || n < 1) ? 1 : n; repRender(); render(); });
+    td3.appendChild(q);
+    var pu = it.peso > 0;
+    var td4 = document.createElement('td'); td4.className = 'num'; td4.textContent = pu ? it.peso.toFixed(2) : 'N/D';
+    var td5 = document.createElement('td'); td5.className = 'num'; td5.textContent = pu ? (it.peso * (it.qty || 1)).toFixed(2) : 'N/D';
+    var td6 = document.createElement('td'); td6.style.textAlign = 'center';
+    var b = document.createElement('button'); b.className = 'nl-del-btn'; b.innerHTML = IC.x; b.setAttribute('aria-label', 'Quitar');
+    b.addEventListener('click', function () { reparacion.splice(i, 1); repRender(); render(); });
+    td6.appendChild(b);
+    [td1, tdD, td2, td3, td4, td5, td6].forEach(function (td) { tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+}
+function repNorm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\./g, ','); }
+function repResolver(txt) {
+  txt = String(txt || '').trim().toUpperCase();
+  if (!txt) return null;
+  if (DB[txt]) return txt;
+  var k = Object.keys(DB).find(function (x) { return String(DB[x].desc || '').toUpperCase() === txt; });
+  if (k) return k;
+  if (/^[0-9A-Z]+$/.test(txt)) return txt;   // referencia manual que aún no está en la base
+  return null;
+}
+function repAgregar() {
+  var r = document.getElementById('repRef'), o = document.getElementById('repObs'), qe = document.getElementById('repQty');
+  var ref = repResolver(r.value);
+  if (!ref) { r.focus(); return; }
+  var m = DB[ref] || null;
+  var qty = Math.max(1, parseInt(qe.value) || 1);
+  reparacion.push({ ref: ref, desc: m ? m.desc : '', peso: m ? (m.peso || 0) : 0, qty: qty, obs: nlFmt(o.value).trim() });
+  r.value = ''; o.value = ''; qe.value = 1; document.getElementById('btnRepAdd').disabled = true;
+  repRender(); render(); r.focus();
+}
+(function () {
+  var r = document.getElementById('repRef'), o = document.getElementById('repObs'), b = document.getElementById('btnRepAdd');
+  r.addEventListener('input', function () { var v = this.value.toUpperCase().replace(/(\d)\./g, '$1,'); if (v !== this.value) this.value = v; b.disabled = !v.trim(); });
+  o.addEventListener('input', function () { var f = nlFmt(this.value); if (f !== this.value) this.value = f; });
+  [r, o, document.getElementById('repQty')].forEach(function (el) { el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); repAgregar(); } }); });
+  b.addEventListener('click', repAgregar);
+
+  // Sugerencias: todas las referencias de la base (incluye las agregadas manualmente)
+  var box = null, idx = -1;
+  function close() { if (box) { box.remove(); box = null; } idx = -1; }
+  function pick(ref) { r.value = ref; b.disabled = false; close(); r.dispatchEvent(new Event('input')); close(); o.focus(); }
+  function show() {
+    close();
+    var raw = r.value.trim();
+    if (!raw) return;
+    var q = repNorm(raw), terms = q.split(/\s+/).filter(Boolean);
+    var keys = Object.keys(DB).filter(function (k) {
+      var qq = q.replace(/\s+/g, ''); return k.toLowerCase().indexOf(qq) === 0 && k.toLowerCase() !== qq;
+    });
+    function rank(k) { return k.toLowerCase().indexOf(q.replace(/\s+/g, '')) === 0 ? 0 : 1; }
+    keys.sort(function (a, c) { return rank(a) - rank(c) || (a < c ? -1 : a > c ? 1 : 0); });
+    keys = keys.slice(0, 40);
+    if (!keys.length) return;
+    box = document.createElement('div'); box.className = 'suggest-box';
+    keys.forEach(function (k) {
+      var it = document.createElement('div'); it.className = 'suggest-item';
+      var a = document.createElement('span'); a.className = 'suggest-ref'; a.textContent = k;
+      var d = document.createElement('span'); d.className = 'suggest-desc'; d.textContent = DB[k].desc || '';
+      it.appendChild(a); it.appendChild(d);
+      if (DB[k].peso > 0) { var w = document.createElement('span'); w.className = 'suggest-peso'; w.textContent = DB[k].peso.toFixed(2) + ' kg'; it.appendChild(w); }
+      it.addEventListener('mousedown', function (e) { e.preventDefault(); pick(k); });
+      box.appendChild(it);
+    });
+    r.parentNode.appendChild(box);
+  }
+  var pv = document.getElementById('repPreview');
+  function preview() {
+    var k = repResolver(r.value), t = r.value.trim().toUpperCase();
+    if (!k || !t || !DB[k]) { pv.style.display = 'none'; return; }
+    var m = DB[k], n = reparacion.filter(function (x) { return x.ref === k; }).reduce(function (a, x) { return a + (x.qty || 0); }, 0);
+    pv.className = 'preview ok';
+    pv.innerHTML = '<div class="pname">' + (m.desc || '') + '</div><div class="pdet">Peso unitario: ' + (m.peso > 0 ? m.peso.toFixed(2) + ' kg/ud' : 'No disponible en tarifa') + (n ? ' · Ya en reparación: ' + n + ' ud' : '') + '</div>';
+    pv.style.display = 'block';
+  }
+  r.addEventListener('input', preview);
+  b.addEventListener('click', function () { pv.style.display = 'none'; });
+  r.addEventListener('keydown', function (e) { if (e.key === 'Enter') setTimeout(function () { pv.style.display = 'none'; }, 0); });
+  r.addEventListener('input', show);
+  r.addEventListener('keydown', function (e) {
+    var items = box ? box.querySelectorAll('.suggest-item') : [];
+    if (box && e.key === 'ArrowDown') { e.preventDefault(); idx = Math.min(idx + 1, items.length - 1); items.forEach(function (el, k) { el.classList.toggle('active', k === idx); }); if (items[idx]) items[idx].scrollIntoView({ block: 'nearest' }); }
+    else if (box && e.key === 'ArrowUp') { e.preventDefault(); idx = Math.max(idx - 1, -1); items.forEach(function (el, k) { el.classList.toggle('active', k === idx); }); }
+    else if (e.key === 'Enter' && box && idx >= 0 && items[idx]) { e.preventDefault(); e.stopImmediatePropagation(); items[idx].dispatchEvent(new MouseEvent('mousedown')); }
+    else if (e.key === 'Escape') close();
+  }, true);
+  r.addEventListener('blur', function () { setTimeout(close, 150); });
 })();
 
 function nlEliminar(i) {
@@ -4143,7 +4606,7 @@ confirmarGuardar = async function() {
   _origConfirmarGuardar();
   if (!usuarioActual || usuarioActual.rol === 'invitado' || !nombreAntes) return;
   try {
-    const totP = listado.reduce((s,r) => s + r.peso*r.qty, 0) + danados.reduce((s,r) => s + r.peso*r.qty, 0);
+    const totP = listado.reduce((s,r) => s + r.peso*r.qty, 0) + danados.reduce((s,r) => s + r.peso*r.qty, 0) + reparacion.reduce((s,r) => s + (r.peso||0)*(r.qty||0), 0) + limpieza.reduce((s,r) => s + (r.peso||0)*(r.qty||0), 0);
     const { data: acta, error } = await sb.from('actas').insert({
       user_id: usuarioActual.id,
       nombre: nombreAntes,
@@ -4157,15 +4620,19 @@ confirmarGuardar = async function() {
       tipo_conteo: document.getElementById('actaTipo').value || null,
       placa_vehiculo: firmaPlacaCliente || null,
       observaciones_conteo: document.getElementById('actaObservaciones').value.trim() || null,
-      total_items: listado.length + danados.length,
+      total_items: listado.length + danados.length + reparacion.length + limpieza.length,
       peso_total: totP
     }).select().single();
     if (error) { console.error('Error guardando acta en Supabase:', error); return; }
-    if (listado.length || danados.length) {
+    if (listado.length || danados.length || reparacion.length || limpieza.length) {
       const items = listado.map(it => ({
         acta_id: acta.id, referencia: it.ref, descripcion: it.desc, peso_unitario: it.peso, cantidad: it.qty, estado: 'BUENO'
       })).concat(danados.map(it => ({
         acta_id: acta.id, referencia: it.ref, descripcion: it.desc, peso_unitario: it.peso, cantidad: it.qty, estado: 'DANADO'
+      }))).concat(reparacion.map(it => ({
+        acta_id: acta.id, referencia: it.ref, descripcion: (it.desc || '') + (it.obs ? ' — ' + it.obs : ''), peso_unitario: it.peso || 0, cantidad: it.qty || 1, estado: 'REPARACION'
+      }))).concat(limpieza.map(it => ({
+        acta_id: acta.id, referencia: it.ref, descripcion: it.desc, peso_unitario: it.peso || 0, cantidad: it.qty || 1, estado: 'LIMPIEZA'
       })));
       await sb.from('acta_items').insert(items);
     }
@@ -4391,7 +4858,7 @@ function _claveBorrador() { return 'layher_borrador_' + (usuarioActual ? usuario
 function _valorCampo(id) { const el = document.getElementById(id); return el ? el.value : ''; }
 function _borradorTieneContenido() {
   const nl = Array.isArray(noLayher) && noLayher.some(r => r && String(r.nombre || '').trim());
-  return listado.length > 0 || danados.length > 0 || nl || !!_valorCampo('actaCliente').trim() || !!_valorCampo('actaObra').trim();
+  return listado.length > 0 || danados.length > 0 || reparacion.length > 0 || limpieza.length > 0 || nl || !!_valorCampo('actaCliente').trim() || !!_valorCampo('actaObra').trim();
 }
 function _guardarBorradorYa() {
   if (_borradorEnEspera || !usuarioActual) return;
@@ -4404,7 +4871,7 @@ function _guardarBorradorYa() {
     const acta = {};
     CAMPOS_ACTA.forEach(id => { acta[id] = _valorCampo(id); });
     localStorage.setItem(_claveBorrador(), JSON.stringify({
-      t: Date.now(), listado, danados, noLayher, acta, fotoSesion: fotoSesionActual
+      t: Date.now(), listado, danados, noLayher, reparacion, limpieza, acta, fotoSesion: fotoSesionActual
     }));
     _hayCambiosSinGuardar = true;
   } catch (e) { /* almacenamiento lleno o bloqueado: se ignora */ }
@@ -4443,7 +4910,7 @@ window.addEventListener('pagehide', () => { if (_hayCambiosSinGuardar) _guardarB
 function recuperarBorrador() {
   let b = null;
   try { b = JSON.parse(localStorage.getItem(_claveBorrador()) || 'null'); } catch (e) { b = null; }
-  if (!b || ((!b.listado || !b.listado.length) && !(b.danados || []).length && !(b.noLayher || []).some(r => r && String(r.nombre || '').trim()) && !(b.acta && (b.acta.actaCliente || b.acta.actaObra)))) return;
+  if (!b || ((!b.listado || !b.listado.length) && !(b.danados || []).length && !(b.reparacion || []).length && !(b.limpieza || []).length && !(b.noLayher || []).some(r => r && String(r.nombre || '').trim()) && !(b.acta && (b.acta.actaCliente || b.acta.actaObra)))) return;
   const piezas = (b.listado || []).length;
   const cuando = new Date(b.t).toLocaleString('es-CO', { timeZone: 'America/Bogota', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   document.getElementById('borradorTexto').textContent =
@@ -4454,11 +4921,13 @@ function recuperarBorrador() {
     listado = Array.isArray(b.listado) ? b.listado : [];
     danados = Array.isArray(b.danados) ? b.danados : [];
     noLayher = Array.isArray(b.noLayher) ? b.noLayher : [];
+    reparacion = Array.isArray(b.reparacion) ? b.reparacion : [];
+    limpieza = Array.isArray(b.limpieza) ? b.limpieza : [];
     CAMPOS_ACTA.forEach(id => { const el = document.getElementById(id); if (el && b.acta && b.acta[id] !== undefined) el.value = b.acta[id]; });
     if (b.fotoSesion) { fotoSesionActual = b.fotoSesion; try { localStorage.setItem('layher_foto_sesion_actual', fotoSesionActual); } catch (e) {} }
     _borradorEnEspera = false;
     closeModal('modalBorrador');
-    nlRender(); render();
+    nlRender(); repRender(); render();
     if (typeof actualizarContadoresFotos === 'function') actualizarContadoresFotos();
   };
   document.getElementById('btnDescartarBorrador').onclick = function () {
