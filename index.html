@@ -1245,6 +1245,23 @@ button.btn-navy:hover{filter:brightness(1.25)}
 .modal-bg .modal-btns .btn-confirm{border:none;color:#fff;box-shadow:0 3px 12px rgba(0,21,51,.18)}
 .modal-bg .modal-btns .btn-confirm:hover{opacity:.9;transform:translateY(-1px)}
 </style>
+<style id="bannerColors">
+#limBuscador{margin-top:4.5rem !important}
+@media(max-width:640px){#limBuscador{margin-top:3.25rem !important}}
+#limBuscador::before{content:'';position:absolute;left:0;right:0;top:-2.25rem;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#9DB8D2 12%,#9DB8D2 88%,transparent);pointer-events:none}
+@media(max-width:640px){#limBuscador::before{top:-1.625rem}}
+#danosBuscador .panel-banner,#limBuscador .panel-banner,
+#repSection .nolayher-header.nl-banner,
+.nolayher-section:not(#danosSection):not(#limSection):not(#repSection) .nolayher-header.nl-banner{background:var(--sc) !important;border-top-left-radius:calc(var(--radius) - 4px) !important;border-top-right-radius:calc(var(--radius) - 4px) !important}
+#danosBuscador .panel-banner,#limBuscador .panel-banner{border-top-left-radius:calc(var(--radius) - 4px) !important;border-top-right-radius:calc(var(--radius) - 4px) !important}
+#danosBuscador .stab.active,#limBuscador .stab.active{background:var(--sc) !important;color:#fff !important}
+#danosSection thead tr,#danosSection thead th,#limSection thead tr,#limSection thead th,#repSection thead tr,#repSection thead th,
+.nolayher-section:not(#danosSection):not(#limSection):not(#repSection) #nlTable thead tr,
+.nolayher-section:not(#danosSection):not(#limSection):not(#repSection) #nlTable thead th{background:var(--sc) !important;color:#fff !important}
+#danosBuscador .panel-banner svg,#limBuscador .panel-banner svg,
+#repSection .nolayher-header svg,
+.nolayher-section:not(#danosSection):not(#limSection):not(#repSection) .nolayher-header svg{color:#fff !important}
+</style>
 </head>
 <body>
 
