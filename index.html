@@ -1386,7 +1386,7 @@ button.btn-navy:hover{filter:brightness(1.25)}
         </select>
       </div>
       <div class="acta-field">
-        <label for="actaTipo">Tipo de conteo</label>
+        <label for="actaTipo">Tipo de movimiento</label>
         <select id="actaTipo" style="width:100%;height:42px;border:1.5px solid var(--border);border-radius:7px;padding:0 .9rem;font-size:.81rem;font-family:inherit;color:var(--text);background:var(--off-white);outline:none;transition:all .2s;cursor:pointer;appearance:auto;">
           <option value="">-- SELECCIONAR --</option>
           <option value="ENTRADA">ENTRADA</option>
@@ -2314,7 +2314,7 @@ function validarCamposObligatorios() {
     { id: 'actaCedula',  label: 'Cédula del responsable' },
     { id: 'actaCliente', label: 'Cliente' },
     { id: 'actaCargo',   label: 'Bodega Layher' },
-    { id: 'actaTipo',    label: 'Tipo de conteo' },
+    { id: 'actaTipo',    label: 'Tipo de movimiento' },
   ];
   const vacios = [];
   campos.forEach(c => {
@@ -2474,7 +2474,7 @@ document.getElementById('btnCSV').addEventListener('click', () => {
   // Info block
   const r2=[]; r2[0]=L('CLIENTE:'); r2[1]=D(cliente); r2[3]=L('FECHA:'); r2[4]=D(fecha); rows.push(r2);
   const r3=[]; r3[0]=L('OBRA / PROYECTO:'); r3[1]=D(obra); r3[3]=L('HORA:'); r3[4]=D(hora); rows.push(r3);
-  const r3b=[]; r3b[0]=L('TIPO CONTEO:'); r3b[1]=D(tipoConteo); rows.push(r3b);
+  const r3b=[]; r3b[0]=L('TIPO MOVIMIENTO:'); r3b[1]=D(tipoConteo); rows.push(r3b);
   rows.push([]);
 
   // ¿Hay alguna observación escrita?
