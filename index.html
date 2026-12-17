@@ -306,13 +306,13 @@ header {
 .nl-qty-input {
   width: 70px; text-align: center;
   border: 1px solid var(--border); border-radius: 6px;
-  padding: .3rem .4rem; font-size: .782rem; font-weight:var(--fw-regular);
+  padding: .3rem .4rem; font-size: .874rem; font-weight:var(--fw-regular);
   color: var(--text); background: white;
 }
 .nl-qty-input:focus { outline: 2px solid var(--blue-mid); border-color: transparent; }
 .nl-name-input {
   width: 100%; border: 1px solid var(--border); border-radius: 6px;
-  padding: .3rem .6rem; font-size: .782rem; color: var(--text);
+  padding: .3rem .6rem; font-size: .718rem; color: var(--text);
   background: white; min-width: 0;
 }
 .nl-name-input:focus { outline: 2px solid var(--blue-mid); border-color: transparent; }
@@ -878,8 +878,8 @@ footer em { color: var(--blue-mid); font-style: italic; }
   /* Columna cantidad más angosta en móvil */
   .nolayher-table th:nth-child(2),
   .nolayher-table td:nth-child(2) { width: 68px !important; }
-  .nl-qty-input { width: 52px; font-size: .736rem; padding: .25rem .3rem; }
-  .nl-name-input { font-size: .736rem; padding: .28rem .45rem; }
+  .nl-qty-input { width: 52px; font-size: .718rem; padding: .25rem .3rem; }
+  .nl-name-input { font-size: .718rem; padding: .28rem .45rem; }
   /* Scroll horizontal si la tabla es muy ancha */
   #nlTable { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
@@ -1208,9 +1208,9 @@ button.btn-navy:hover{filter:brightness(1.25)}
   #nlTable th:nth-child(2),#nlTable td:nth-child(2){width:76px !important}
   #nlTable th:nth-child(3),#nlTable td:nth-child(3){width:44px !important}
   #nlTable th{white-space:normal !important;font-size:.62rem !important;letter-spacing:.3px !important;padding:.5rem .6rem !important}
-  #nlTable td{padding:.45rem .5rem !important}
-  #nlTable .nl-name-input{width:100% !important;box-sizing:border-box;font-size:13px !important}
-  #nlTable .nl-qty-input{width:54px !important}
+  #nlTable td{padding:.45rem .5rem !important;font-size:.7rem !important}
+  #nlTable .nl-name-input{width:100% !important;box-sizing:border-box;font-size:.7rem !important}
+  #nlTable .nl-qty-input{width:54px !important;font-size:.75rem !important}
 }
 @media (max-width:640px){
   html{font-size:14px}
@@ -1263,6 +1263,25 @@ button.btn-navy:hover{filter:brightness(1.25)}
 #danosBuscador .panel-banner svg,#limBuscador .panel-banner svg,
 #repSection .nolayher-header svg,
 .nolayher-section:not(#danosSection):not(#limSection):not(#repSection) .nolayher-header svg{color:#fff !important}
+</style>
+<style id="listadoBig">
+@media (min-width:641px){
+  #mainTable tbody td,#danosTable tbody td,#limTable tbody td,#repTable tbody td,#nlTable tbody td{font-size:.86rem !important}
+  #mainTable tbody .qty-input,#danosTable tbody .qty-input,#limTable tbody .qty-input,#repTable tbody .qty-input,#nlTable tbody .nl-qty-input{font-size:.9rem !important;height:34px}
+  #repTable tbody td input,#nlTable tbody .nl-name-input{font-size:.86rem !important}
+  #mainTable tbody tr,#danosTable tbody tr,#limTable tbody tr,#repTable tbody tr,#nlTable tbody tr{height:52px !important}
+}
+</style>
+<style id="previewColors">
+#limBuscador{--pc:#00897B}#danosBuscador{--pc:#C62828}#repSection{--pc:#E8590C}
+#limBuscador .preview.ok,#danosBuscador .preview.ok,#repSection .preview.ok{background:color-mix(in srgb,var(--pc) 10%,white) !important;border-color:color-mix(in srgb,var(--pc) 45%,white) !important;color:var(--pc) !important}
+#limBuscador .preview.ok .pname,#danosBuscador .preview.ok .pname,#repSection .preview.ok .pname,
+#limBuscador .preview.ok .pdet,#danosBuscador .preview.ok .pdet,#repSection .preview.ok .pdet{color:var(--pc) !important}
+</style>
+<style id="notaCol">
+#mainTable td.obs-cell{min-width:150px}
+#mainTable .nota-btn{font-size:.78rem !important}
+#mainTable .nota-input{font-size:.82rem !important;min-width:140px}
 </style>
 </head>
 <body>
@@ -1471,6 +1490,7 @@ button.btn-navy:hover{filter:brightness(1.25)}
             <th style="width:110px;text-align:center">Cantidad</th>
             <th style="width:90px;text-align:right">Peso/Ud (kg)</th>
             <th style="width:100px;text-align:right">Peso Total (kg)</th>
+            <th style="width:150px">Observaciones</th>
             <th style="width:50px;text-align:center">—</th>
           </tr>
         </thead>
@@ -2700,6 +2720,7 @@ function render() {
       '<td>' + item.desc + '</td>' +
       '<td class="num" style="text-align:center"><input class="qty-input" type="text" inputmode="numeric" maxlength="5" value="' + item.qty + '" onchange="setQty(' + i + ',this.value)" oninput="this.value=this.value.replace(/[^0-9]/,\'\')" /></td>' + pwCell +
       ptCell +
+      '<td class="obs-cell">' + notaCell + '</td>' +
       '<td class="ctr"><button class="btnx" aria-label="Quitar referencia" onclick="rmItem(' + i + ')">' + IC.x + '</button></td>';
     tbody.appendChild(tr);
   }
@@ -2722,13 +2743,83 @@ function render() {
 let historial = [];
 let viewingIdx = -1;
 
+let _histOcultas = [];   // entradas locales de otros usuarios del mismo equipo (no se muestran, pero se conservan)
+function _histLeerLocal() {
+  try { return JSON.parse(localStorage.getItem('layher_historial') || '[]'); } catch(e) { return []; }
+}
+function _usr() { try { return usuarioActual || null; } catch(e) { return null; } }
+function _miUid() { const u = _usr(); return u ? u.id : null; }
+
 function loadHist() {
-  try { historial = JSON.parse(localStorage.getItem('layher_historial') || '[]'); } catch(e) { historial = []; }
+  const uid = _miUid();
+  const todas = _histLeerLocal();
+  // Cada usuario ve solo lo suyo; lo antiguo sin dueño se sigue mostrando
+  historial = todas.filter(h => !h.uid || h.uid === uid);
+  _histOcultas = todas.filter(h => h.uid && h.uid !== uid);
+  historial.sort((x, y) => (x.ts || 0) - (y.ts || 0));
   renderHist();
+  cargarHistNube();
 }
 
 function saveHist() {
-  localStorage.setItem('layher_historial', JSON.stringify(historial));
+  const locales = historial.filter(h => !h._cloud);
+  localStorage.setItem('layher_historial', JSON.stringify(_histOcultas.concat(locales)));
+}
+
+function _fmtFechaNube(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('es-CO', {timeZone:'America/Bogota',day:'2-digit',month:'2-digit',year:'numeric'}) +
+    ' ' + d.toLocaleTimeString('es-CO', {timeZone:'America/Bogota',hour:'2-digit',minute:'2-digit'});
+}
+
+function _mapActaNube(a) {
+  const base = a.datos ? a.datos : {
+    nombre: a.nombre, obs: a.obs || '', fecha: _fmtFechaNube(a.creado_en),
+    items: a.total_items, pesoTotal: Number(a.peso_total).toFixed(2),
+    listado: [], danados: [], reparacion: [], limpieza: [], noLayher: [],
+    acta: { cliente: a.cliente || '', obra: a.obra || '', fecha: a.fecha_conteo || '', nombre: a.responsable_nombre || '',
+            cedula: a.responsable_cedula || '', bodega: a.bodega || '', cargo: a.bodega || '', tipo: a.tipo_conteo || '',
+            placa: a.placa_vehiculo || '', observaciones: a.observaciones_conteo || '' },
+    _lazy: true
+  };
+  return Object.assign({}, base, {
+    _cloud: true, _id: a.id, _ownerId: a.user_id,
+    _owner: a.profiles ? a.profiles.nombre : '',
+    ts: new Date(a.creado_en).getTime()
+  });
+}
+
+async function cargarHistNube() {
+  const u = _usr();
+  if (!u || u.rol === 'invitado') return;
+  try {
+    const { data, error } = await sb.from('actas')
+      .select('id,user_id,nombre,obs,cliente,obra,fecha_conteo,responsable_nombre,responsable_cedula,bodega,tipo_conteo,placa_vehiculo,observaciones_conteo,total_items,peso_total,creado_en,datos,profiles(nombre)')
+      .order('creado_en', { ascending: false }).limit(150);
+    if (error) { console.error('Historial en la nube:', error); return; }
+    const nube = data.map(_mapActaNube);
+    const ids = new Set(nube.map(n => n._id));
+    // Las locales que ya están en la nube se muestran desde la nube (sin duplicar)
+    const locales = historial.filter(h => !h._cloud && !(h.cloudId && ids.has(h.cloudId)));
+    historial = locales.concat(nube).sort((x, y) => (x.ts || 0) - (y.ts || 0));
+    renderHist();
+  } catch (err) { console.error('Historial en la nube:', err); }
+}
+
+async function _cargarItemsNube(h) {
+  const { data, error } = await sb.from('acta_items').select('referencia,descripcion,peso_unitario,cantidad,estado').eq('acta_id', h._id);
+  if (error) { alert('No se pudieron cargar las piezas: ' + error.message); return false; }
+  const mk = it => ({ ref: it.referencia, desc: it.descripcion, peso: Number(it.peso_unitario) || 0, qty: it.cantidad });
+  h.listado = data.filter(i => i.estado === 'BUENO').map(mk);
+  h.danados = data.filter(i => i.estado === 'DANADO').map(mk);
+  h.limpieza = data.filter(i => i.estado === 'LIMPIEZA').map(mk);
+  h.reparacion = data.filter(i => i.estado === 'REPARACION').map(it => {
+    const o = mk(it); const k = (o.desc || '').lastIndexOf(' — ');
+    if (k >= 0) { o.obs = o.desc.slice(k + 3); o.desc = o.desc.slice(0, k); } else o.obs = '';
+    return o;
+  });
+  h._lazy = false;
+  return true;
 }
 
 function renderHist() {
@@ -2746,7 +2837,7 @@ function renderHist() {
       '<div class="hist-icon">' + IC.clip + '</div>' +
       '<div class="hist-info">' +
         '<div class="hist-name">' + h.nombre + '</div>' +
-        '<div class="hist-meta">' + h.fecha + ' · ' + h.items + ' referencias · ' + h.pesoTotal + ' kg total</div>' +
+        '<div class="hist-meta">' + h.fecha + ' · ' + h.items + ' referencias · ' + h.pesoTotal + ' kg total' + ((h._cloud && h._owner && h._ownerId !== _miUid()) ? ' · por ' + h._owner : '') + '</div>' +
         (h.obs ? '<div class="hist-meta" style="color:#7B1FA2;margin-top:2px">' + IC.note + h.obs + '</div>' : '') +
       '</div>' +
       '<span class="hist-tag">' + h.items + ' piezas</span>' +
@@ -2793,7 +2884,7 @@ function confirmarGuardar() {
   const fecha = now.toLocaleDateString('es-CO', {timeZone:'America/Bogota',day:'2-digit',month:'2-digit',year:'numeric'}) +
     ' ' + now.toLocaleTimeString('es-CO', {timeZone:'America/Bogota',hour:'2-digit',minute:'2-digit'});
   historial.push({
-    nombre, obs, fecha,
+    nombre, obs, fecha, ts: Date.now(), uid: _miUid(),
     items: listado.length,
     pesoTotal: totP.toFixed(2),
     listado: JSON.parse(JSON.stringify(listado)),
@@ -2826,9 +2917,10 @@ function confirmarGuardar() {
   borradorTrasGuardar();
 }
 
-function verListado(i) {
+async function verListado(i) {
   viewingIdx = i;
   const h = historial[i];
+  if (h._lazy && !(await _cargarItemsNube(h))) return;
   document.getElementById('modalViewTitle').textContent = h.nombre;
   let html = '<p style="font-size:.718rem;color:var(--muted);margin-bottom:.75rem">' + h.fecha + ' · ' + h.pesoTotal + ' kg total</p>';
   if (h.obs) html += '<p style="font-size:.718rem;color:#7B1FA2;margin-bottom:.75rem">' + IC.note + h.obs + '</p>';
@@ -2897,20 +2989,33 @@ document.getElementById('btnCargarHist').addEventListener('click', () => {
   actualizarContadoresFotos();
 });
 
-function eliminarHist(i) {
-  if (!confirm('¿Eliminar este listado?')) return;
+async function eliminarHist(i) {
+  const h = historial[i];
+  if (!confirm('¿Eliminar este listado?' + (h._cloud ? ' También se borrará de la nube.' : ''))) return;
+  if (h._cloud) {
+    const { error } = await sb.from('actas').delete().eq('id', h._id);
+    if (error) { alert('No se pudo eliminar de la nube: ' + error.message); return; }
+  }
   historial.splice(i, 1);
   saveHist();
   renderHist();
 }
 
-document.getElementById('btnClearHist').addEventListener('click', () => {
-  if (!historial.length) return;
-  if (!confirm('¿Eliminar todo el historial?')) return;
-  historial = [];
+document.getElementById('btnClearHist').addEventListener('click', async () => {
+  const uid = _miUid();
+  const mias = historial.filter(h => !h._cloud || h._ownerId === uid);
+  if (!mias.length) return alert('No tienes listados propios para eliminar.');
+  if (!confirm('¿Eliminar todos TUS listados del historial? (' + mias.length + ') Los de otros usuarios no se tocan.')) return;
+  const idsNube = mias.filter(h => h._cloud).map(h => h._id);
+  if (idsNube.length) {
+    const { error } = await sb.from('actas').delete().in('id', idsNube);
+    if (error) { alert('No se pudieron eliminar de la nube: ' + error.message); return; }
+  }
+  historial = historial.filter(h => !(mias.includes(h)));
   saveHist();
   renderHist();
 });
+
 
 // Close modals clicking background
 document.querySelectorAll('.modal-bg').forEach(bg => {
@@ -2970,8 +3075,8 @@ document.getElementById('btnPDF').addEventListener('click', () => {
   const nlRows = (noLayher && noLayher.length)
     ? noLayher.map((nl,i) =>
         '<tr style="border-bottom:1px solid #C8D9EE;' + (i%2===0?'background:#EEF5FB':'') + '">' +
-        '<td style="padding:7px 10px">' + (nl.nombre||'').toUpperCase() + '</td>' +
-        '<td style="padding:7px 10px;text-align:right;font-weight:700;color:#003087;width:100px">' + (nl.qty||0) + '</td>' +
+        '<td style="padding:7px 10px;font-size:11px;line-height:1.3">' + (nl.nombre||'').toUpperCase() + '</td>' +
+        '<td style="padding:7px 10px;text-align:right;font-weight:700;color:#003087;width:100px;font-size:11px">' + (nl.qty||0) + '</td>' +
         '</tr>'
       ).join('')
     : '';
@@ -4567,6 +4672,7 @@ async function cargarPerfilYEntrar(user) {
   aplicarRestriccionesRol();
   cargarReferenciasExtra();
   recuperarBorrador();
+  loadHist();
 }
 
 function pintarBadgeUsuario() {
@@ -4703,6 +4809,7 @@ const _origConfirmarGuardar = confirmarGuardar;
 confirmarGuardar = async function() {
   const nombreAntes = document.getElementById('saveNombre').value.trim();
   _origConfirmarGuardar();
+  const _entrada = historial[historial.length - 1];
   if (!usuarioActual || usuarioActual.rol === 'invitado' || !nombreAntes) return;
   try {
     const totP = listado.reduce((s,r) => s + r.peso*r.qty, 0) + danados.reduce((s,r) => s + r.peso*r.qty, 0) + reparacion.reduce((s,r) => s + (r.peso||0)*(r.qty||0), 0) + limpieza.reduce((s,r) => s + (r.peso||0)*(r.qty||0), 0);
@@ -4720,7 +4827,8 @@ confirmarGuardar = async function() {
       placa_vehiculo: firmaPlacaCliente || null,
       observaciones_conteo: document.getElementById('actaObservaciones').value.trim() || null,
       total_items: listado.length + danados.length + reparacion.length + limpieza.length,
-      peso_total: totP
+      peso_total: totP,
+      datos: _entrada ? JSON.parse(JSON.stringify(_entrada)) : null
     }).select().single();
     if (error) { console.error('Error guardando acta en Supabase:', error); return; }
     if (listado.length || danados.length || reparacion.length || limpieza.length) {
@@ -4737,6 +4845,8 @@ confirmarGuardar = async function() {
     }
     // Vincular las fotos que se subieron durante esta sesión con el acta recién creada
     await sb.from('acta_fotos').update({ acta_id: acta.id }).eq('sesion', fotoSesionActual).is('acta_id', null);
+    if (_entrada) { _entrada.cloudId = acta.id; saveHist(); }
+    cargarHistNube();
   } catch (err) {
     console.error('Error guardando acta en la nube:', err);
   }
